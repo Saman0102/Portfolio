@@ -1,30 +1,16 @@
-# Simple personal portfolio
+# React + Vite
 
-A small, responsive static portfolio built with plain HTML, CSS, and JavaScript.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Files
+Currently, two official plugins are available:
 
-- `index.html` — page content
-- `style.css` — layout and styling
-- `script.js` — automatically updates the footer year
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Customize before publishing
+## React Compiler
 
-Open `index.html` and replace:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- `Your Name` with your name
-- The introduction and About text with your own details
-- `YOUR_USERNAME` with your GitHub and LinkedIn usernames
-- `PROJECT_REPOSITORY` with each project's repository name
-- `you@example.com` with your public contact email
-- Project titles, descriptions, and technology tags
+## Expanding the Oxlint configuration
 
-You can remove a project `<article>` block if you only want one project, or duplicate it to add more.
-
-## Publish
-
-Upload `index.html`, `style.css`, and `script.js` to the public web root of your hosting account (often `public_html/` or `www/`). Keep all three files in the same directory.
-
-For GitHub Pages, push these files to the repository used for the site and enable Pages in the repository's Settings. For a custom domain, configure the domain in GitHub Pages and add the DNS records requested by GitHub at your domain registrar.
-
-No build step, framework, or package installation is required.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.

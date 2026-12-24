@@ -1,0 +1,8 @@
+/* Optional: reserves space for <nepali-theme-toggle> before the JS module loads (prevents CLS). */
+nepali-theme-toggle:not(:defined){display:inline-block;vertical-align:middle;font-size:var(--ntt-size,2rem);inline-size:1.8333em;block-size:1em}
+nepali-theme-toggle[size=sm]:not(:defined){font-size:var(--ntt-size,1.5rem)}
+nepali-theme-toggle[size=lg]:not(:defined){font-size:var(--ntt-size,2.5rem)}
+nepali-theme-toggle[size=xl]:not(:defined){font-size:var(--ntt-size,3.5rem)}
+nepali-theme-toggle[variant=button]:not(:defined){inline-size:1em;block-size:1em}
+nepali-theme-toggle[variant=segmented]:not(:defined){inline-size:3em;block-size:1em}
+nepali-theme-toggle[variant=flag]:not(:defined){inline-size:0.99em;block-size:1.3em}

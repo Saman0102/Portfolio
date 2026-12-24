@@ -1,0 +1,56 @@
+/* Change the look of the whole site from this file. */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  /* Text sizes */
+  --size-small: 0.85rem;
+  --size-body: 1rem;
+  --size-lead: 1.35rem;
+  --size-h2: 1.75rem;
+  --size-title: clamp(2.25rem, 6vw, 3.25rem);
+  --size-hero: clamp(3rem, 8vw, 5rem);
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --space-5: 4rem;
+
+  /* Layout */
+  --page-width: 960px;
+  --page-gutter: 20px;
+  --radius: 6px;
+}
+
+/* Light colors */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --text: #141416;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --accent: #1d5c70;
+  --card-bg: #1f4e5f;
+  --card-text: #f4f1ea;
+}
+
+/* Dark colors */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1d1f23;
+  --surface: #26292f;
+  --text: #f1f0ec;
+  --muted: #b4b4bb;
+  --border: #3a3d44;
+  --accent: #7cc4d8;
+  --card-bg: #1f4e5f;
+  --card-text: #f4f1ea;
+  --ntt-duration: 360ms;
+  --ntt-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
