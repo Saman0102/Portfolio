@@ -1,24 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 
 const SUMMARY =
-  "Computer engineering undergraduate at Khwopa College of Engineering focused on machine learning, PyTorch, and LLM-backed applications. College Ambassador for LOCUS and former Software Fellow at LOCUS, PC with hands-on work across deep learning pipelines, RAG systems, and FastAPI backends.";
+  "Computer Engineering student at Khwopa College of Engineering, building machine learning and LLM applications with Python, PyTorch and FastAPI. My projects range from audio denoising to retrieval-augmented generation, text-to-SQL and medication safety tools.";
+
+function monthsSince(year, month) {
+  const now = new Date();
+  const total = (now.getFullYear() - year) * 12 + now.getMonth() + 2 - month;
+  return total === 1 ? "1 mo" : `${total} mos`;
+}
 
 const SECTIONS = [
-  {
-    id: "experience",
-    label: "Experience",
-    items: [
-      {
-        period: "Jun 2026 – Present",
-        duration: "7 mos",
-        active: true,
-        institution: "LOCUS",
-        subtitle: "College Ambassador · Khwopa College of Engineering",
-        description:
-          "Representing LOCUS on campus, sharing updates and initiatives with students, and supporting community outreach.",
-      },
-    ],
-  },
   {
     id: "education",
     label: "Education",
@@ -30,7 +21,7 @@ const SECTIONS = [
         institution: "Khwopa College of Engineering",
         subtitle: "Bachelor in Computer Engineering · Liwali, Bhaktapur",
         description:
-          "Focus on Python, PyTorch, data analysis, and neural networks; built projects in audio denoising, multimodal agents, and RAG backends.",
+          "Coursework and self-study centred on Python, data analysis and neural networks.",
       },
       {
         period: "2020 – 2022",
@@ -43,6 +34,22 @@ const SECTIONS = [
     ],
   },
   {
+    id: "experience",
+    label: "Experience",
+    items: [
+      {
+        period: "Jun 2026 – Present",
+        duration: monthsSince(2026, 6),
+        active: true,
+        institution: "LOCUS",
+        subtitle: "College Ambassador · Khwopa College of Engineering",
+        description:
+          "Representing LOCUS on campus, sharing updates and initiatives with students, and supporting community outreach.",
+      },
+    ],
+  },
+  
+  {
     id: "skills",
     label: "Skills",
     items: [
@@ -52,24 +59,30 @@ const SECTIONS = [
         active: true,
         institution: "Python, C, C++, SQL",
         subtitle: "Git · MATLAB",
-        description:
-          "Primary stack for ML experimentation, backend APIs, and data work.",
+        description: "",
       },
       {
-        period: "ML & Data",
-        duration: "Frameworks",
+        period: "ML",
+        duration: "Data",
         active: false,
         institution: "PyTorch",
-        subtitle: "NumPy, pandas, matplotlib, seaborn",
-        description:
-          "Training neural networks, exploratory analysis, and evaluation workflows.",
+        subtitle: "NumPy · pandas · matplotlib · seaborn",
+        description: "",
       },
       {
-        period: "Spoken",
-        duration: "3 languages",
+        period: "Apps",
+        duration: "Backend",
         active: false,
-        institution: "Nepali (native), English (fluent), Hindi (fluent)",
-        subtitle: "Interests: Gaming, novels/light novels, cricket",
+        institution: "FastAPI, PostgreSQL, Redis",
+        subtitle: "Docker · React · Streamlit",
+        description: "",
+      },
+      {
+        period: "LLM",
+        duration: "Retrieval",
+        active: false,
+        institution: "RAG and agents",
+        subtitle: "Qdrant · Chroma",
         description: "",
       },
     ],
@@ -107,37 +120,15 @@ const SECTIONS = [
         duration: "Fellowship",
         active: false,
         institution: "Software Fellowship",
-        subtitle: "LOCUS, PC",
+        subtitle: "LOCUS, Pulchowk Campus",
         description: "",
       },
     ],
   },
 ];
 
-const RESUME_JSON = {
-  name: "Saman Bilas Pant",
-  location: "Gatthaghar, Bhaktapur",
-  email: "samanbilaspant@gmail.com",
-  phone: "+977 9840076364",
-  github: "https://github.com/Saman0102",
-  summary: SUMMARY,
-  ...Object.fromEntries(SECTIONS.map(({ id, items }) => [id, items])),
-};
-
-function downloadJson() {
-  const blob = new Blob([JSON.stringify(RESUME_JSON, null, 2)], {
-    type: "application/json",
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "saman-bilas-pant-resume.json";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 export default function Resume() {
-  const [activeTab, setActiveTab] = useState("experience");
+  const [activeTab, setActiveTab] = useState("projects");
   const sectionRefs = useRef({});
 
   useEffect(() => {
@@ -174,20 +165,13 @@ export default function Resume() {
       <div className="page-heading rm-heading">
         <h1 className="page-title">Resume</h1>
         <div className="rm-actions">
-          <button
-            type="button"
-            className="button print-button rm-btn"
-            onClick={() => window.print()}
-          >
-            Print / PDF
-          </button>
-          <button
-            type="button"
+          <a
             className="button rm-btn"
-            onClick={downloadJson}
+            href="/resume.pdf"
+            download="Saman-Bilas-Pant-Resume.pdf"
           >
-            JSON
-          </button>
+            Download PDF
+          </a>
         </div>
       </div>
 
@@ -243,6 +227,11 @@ export default function Resume() {
                     <p className="rm-subtitle">{item.subtitle}</p>
                     {item.description && (
                       <p className="rm-desc">{item.description}</p>
+                    )}
+                    {item.link && (
+                      <a href={item.link} target="_blank" rel="noreferrer">
+                        View code
+                      </a>
                     )}
                   </div>
                 </article>

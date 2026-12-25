@@ -7,9 +7,11 @@ export function ProjectCard({ project, onSelect }) {
         <span className="tags">{project.tags.join(" · ")}</span>
       </div>
       <div className="project-actions">
-        <button type="button" onClick={() => onSelect(project)}>
-          Details
-        </button>
+        {project.details && (
+          <button type="button" onClick={() => onSelect(project)}>
+            Details
+          </button>
+        )}
         {project.repoUrl && (
           <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
             Source code ↗

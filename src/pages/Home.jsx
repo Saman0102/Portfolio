@@ -10,7 +10,7 @@ export default function Home() {
           <p className="eyebrow">Computer Engineering</p>
           <h1>Saman Bilas Pant</h1>
           <p className="intro">
-            I&apos;m a final-year Computer Engineering student.
+            AI/ML Enthusiast
           </p>
           <div className="hero-links">
             <Link className="button" to="/about">
@@ -27,7 +27,7 @@ export default function Home() {
             src={heroPhoto}
             alt="Portrait of Saman Bilas Pant"
           />
-          <figcaption>Madhyapur Thimi, Nepal</figcaption>
+          <figcaption>Bhaktapur, Nepal</figcaption>
         </figure>
       </section>
 

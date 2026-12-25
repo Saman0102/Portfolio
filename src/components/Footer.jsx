@@ -10,7 +10,9 @@ export default function Footer() {
       <nav className="footer-nav" aria-label="Footer navigation">
         <Link to="/">Home</Link>
         {NAV_LINKS.map(({ to, label }) => (
-          <Link key={to} to={to}>{label}</Link>
+          <Link key={to} to={to}>
+            {label}
+          </Link>
         ))}
       </nav>
 
@@ -20,14 +22,19 @@ export default function Footer() {
             key={label}
             href={href}
             aria-label={label}
-            {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+            {...(href.startsWith("http") && {
+              target: "_blank",
+              rel: "noopener noreferrer",
+            })}
           >
             <Icon aria-hidden="true" />
           </a>
         ))}
       </div>
 
-      <span>© {YEAR} Saman Bilas Pant</span>
+      <span className="footer-name">Saman Bilas Pant</span>
+      <span className="footer-copy">© {YEAR} </span>
+      <span className="footer-cr">All rights reserved</span>
     </footer>
   );
 }
