@@ -33,8 +33,8 @@ export default function Footer() {
       </div>
 
       <span className="footer-name">Saman Bilas Pant</span>
-      <span className="footer-copy">© {YEAR} </span>
-      <span className="footer-cr">All rights reserved</span>
+      <span className="footer-copy">© {YEAR} All rights reserved</span>
+      <span className="footer-cr"></span>
     </footer>
   );
 }
