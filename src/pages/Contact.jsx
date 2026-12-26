@@ -6,8 +6,8 @@ export default function Contact(){
           <p className="body-copy">
             Have a project or opportunity in mind? Feel free to reach out.
           </p>
-          <a className="email" href="mailto:samanbilaspant@gmail.com">
-            samanbilaspant@gmail.com
+          <a className="email" href="mailto:hi@samanbilaspant.com.np">
+            hi@samanbilaspant.com.np
           </a>
           <div className="social-links">
             <a
